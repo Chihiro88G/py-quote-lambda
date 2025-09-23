@@ -1,4 +1,4 @@
-from __init__ import lambda_handler
+from app import lambda_handler
 
 if __name__ == "__main__":
     event = {}  # Simulate event data

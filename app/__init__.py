@@ -1,6 +1,16 @@
+import requests
+from app.config import config
+
+
 def lambda_handler(event, context):
-    # logic to be added
+    # API call
+    res = requests.get(
+        config["API_TEST_URI"], 
+        headers={"x-api-key": config['API_TEST_KEY']}
+        )
+    quote = res.json()
+
     return {
         'statusCode': 200,
-        'body': 'Hello from Lambda!'
+        'body': quote
     }
